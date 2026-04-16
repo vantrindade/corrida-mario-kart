@@ -1,45 +1,48 @@
-const player1 = {
-    NOME: 'MARIO',
-    VELOCIDADE: 4,
-    MANOBRABILIDADE: 3,
-    PODER: 3,
-    PONTOS: 0
-}
-const player2 = {
-    NOME: 'BOWSER',
-    VELOCIDADE: 5,
-    MANOBRABILIDADE: 2,
-    PODER: 5,
-    PONTOS: 0
-}
-const player3 = {
-    NOME: 'PEACH',
-    VELOCIDADE: 3,
-    MANOBRABILIDADE: 4,
-    PODER: 2,
-    PONTOS: 0
-}
-const player4 = {
-    NOME: 'LUIGI',
-    VELOCIDADE: 3,
-    MANOBRABILIDADE: 4,
-    PODER: 4,
-    PONTOS: 0
-}
-const player5 = {
-    NOME: 'YOSHI',
-    VELOCIDADE: 2,
-    MANOBRABILIDADE: 4,
-    PODER: 3,
-    PONTOS: 0
-}
-const player6 = {
-    NOME: 'DONKEY KONG',
-    VELOCIDADE: 2,
-    MANOBRABILIDADE: 2,
-    PODER: 5,
-    PONTOS: 0
-}
+const players = [
+    {
+        NOME: 'MARIO',
+        VELOCIDADE: 4,
+        MANOBRABILIDADE: 3,
+        PODER: 3,
+        PONTOS: 0
+
+    }, {
+        NOME: 'BOWSER',
+        VELOCIDADE: 5,
+        MANOBRABILIDADE: 2,
+        PODER: 5,
+        PONTOS: 0
+
+    }, {
+        NOME: 'PEACH',
+        VELOCIDADE: 3,
+        MANOBRABILIDADE: 4,
+        PODER: 2,
+        PONTOS: 0
+
+    }, {
+        NOME: 'LUIGI',
+        VELOCIDADE: 3,
+        MANOBRABILIDADE: 4,
+        PODER: 4,
+        PONTOS: 0
+
+    }, {
+        NOME: 'YOSHI',
+        VELOCIDADE: 2,
+        MANOBRABILIDADE: 4,
+        PODER: 3,
+        PONTOS: 0
+
+    }, {
+        NOME: 'DONKEY KONG',
+        VELOCIDADE: 2,
+        MANOBRABILIDADE: 2,
+        PODER: 5,
+        PONTOS: 0
+    }
+]
+
 
 
 async function rollDice() {
@@ -60,6 +63,10 @@ async function getRandoBlck() {
             result = 'Confronto'
     }
     return result
+}
+function getRandomPlayer(players) {
+    const index = Math.floor(Math.random() * players.length);
+    return players[index];
 }
 
 async function logRollResult(characterName, block, diceResult, attribut) {
@@ -154,6 +161,9 @@ async function declareWinner(character1, character2) {
 }
 
 (async function main() {
+    const player1 = getRandomPlayer(players)
+    const player2 = getRandomPlayer(players)
+
     console.log(`🏁🚨 CORRIDA ENTRE ${player1.NOME} E ${player2.NOME} COMENÇANDO ...\n`)
 
     await playRaceEngine(player1, player2)
